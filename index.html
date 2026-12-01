@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Function Quest 8-Bit</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:#09090f;
+  color:#e5e7eb;
+  font-family:'VT323',monospace;
+  font-size:22px;
+}
+
+.container {
+  max-width:850px;
+  margin:auto;
+  padding:20px;
+}
+
+.panel {
+  background:#151522;
+  border:4px solid #8b5cf6;
+  box-shadow:5px 5px 0 #000;
+  padding:20px;
+  margin:15px 0;
+}
+
+.title {
+  font-family:'Press Start 2P',monospace;
+  color:#39ff14;
+  font-size:clamp(18px,4vw,30px);
+  text-align:center;
+  line-height:1.8;
+  text-shadow:3px 3px #14532d;
+}
+
+.subtitle {
+  text-align:center;
+  color:#facc15;
+}
+
+button {
+  font-family:'Press Start 2P',monospace;
+  font-size:10px;
+  padding:15px;
+  background:#39ff14;
+  color:#09090f;
+  border:3px solid #fff;
+  box-shadow:4px 4px 0 #000;
+  cursor:pointer;
+  margin:5px;
+  line-height:1.7;
+}
+
+button:hover {
+  background:#facc15;
+  transform:translate(-2px,-2px);
+}
+
+button:disabled {
+  cursor:default;
+  transform:none;
+  opacity:0.8;
+}
+
+.menu {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+}
+
+.menu button {
+  background:#8b5cf6;
+  color:white;
+}
+
+.hidden { display:none; }
+
+.stat {
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  color:#39ff14;
+  border-bottom:2px dashed #39ff14;
+  padding-bottom:12px;
+}
+
+.question {
+  color:#facc15;
+  line-height:1.6;
+  margin:25px 0;
+}
+
+.option {
+  display:block;
+  width:100%;
+  text-align:left;
+  background:#24243a;
+  color:white;
+  border:3px solid #39ff14;
+  box-shadow:3px 3px 0 black;
+  font-size:14px;
+  margin:15px 0;
+}
+
+.option:hover { background:#373754; }
+
+.correct {
+  background:#14532d !important;
+  border-color:#39ff14 !important;
+}
+
+.wrong {
+  background:#7f1d1d !important;
+  border-color:#ef4444 !important;
+}
+
+.feedback {
+  border:2px dashed #facc15;
+  padding:15px;
+  line-height:1.5;
+  margin-top:20px;
+}
+
+.pixel {
+  color:#facc15;
+  text-align:center;
+  font-size:28px;
+  margin:20px;
+}
+
+.progress {
+  width:100%;
+  height:20px;
+  border:3px solid #39ff14;
+  margin:15px 0;
+}
+
+.bar {
+  height:100%;
+  background:#39ff14;
+  width:0%;
+}
+
+ul { line-height:1.6; }
+
+footer {
+  text-align:center;
+  color:#6b7280;
+  padding:20px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="panel">
+  <div class="title">FUNCTION QUEST</div>
+  <div class="subtitle">[ 8-BIT MATHEMATICS ARCADE ]</div>
+  <div class="pixel">★ INSERT KNOWLEDGE ★</div>
+
+  <div class="menu">
+    <button onclick="openPage('home')">HOME</button>
+    <button onclick="openPage('materi')">LEARN</button>
+    <button onclick="openPage('game')">PLAY</button>
+  </div>
+</div>
+
+<!-- HOME -->
+<div id="home" class="panel">
+  <h2 style="color:#39ff14">PLAYER 1</h2>
+  <p>Selamat datang di Function Quest!</p>
+  <p>
+    Misi kamu adalah menyelesaikan 10 tantangan
+    matematika tentang fungsi komposisi dan invers.
+  </p>
+
+  <div class="pixel">PRESS PLAY TO START</div>
+
+  <div style="text-align:center">
+    <button onclick="openPage('materi')">LEARN MODE</button>
+    <button onclick="startGame()">START GAME</button>
+  </div>
+</div>
+
+<!-- MATERI -->
+<div id="materi" class="panel hidden">
+  <h2 style="color:#39ff14">STAGE 01 : KNOWLEDGE</h2>
+
+  <h3 style="color:#facc15">FUNGSI KOMPOSISI</h3>
+  <p>
+    Penggabungan dua fungsi dengan memasukkan
+    hasil fungsi pertama ke fungsi berikutnya.
+  </p>
+
+  <div class="feedback">
+    (f ∘ g)(x) = f(g(x))
+  </div>
+
+  <p>Contoh:</p>
+  <p>f(x) = 2x + 3</p>
+  <p>g(x) = x − 1</p>
+  <p>f(g(x)) = 2(x − 1) + 3</p>
+  <p>f(g(x)) = 2x + 1</p>
+
+  <hr style="border-color:#8b5cf6">
+
+  <h3 style="color:#facc15">FUNGSI INVERS</h3>
+  <p>
+    Fungsi yang membalik aturan atau proses
+    dari suatu fungsi.
+  </p>
+
+  <div class="feedback">
+    f⁻¹(x) = fungsi kebalikan
+  </div>
+
+  <p>Contoh:</p>
+  <p>f(x) = 2x + 4</p>
+  <p>y = 2x + 4</p>
+  <p>x = 2y + 4</p>
+  <p>y = (x − 4)/2</p>
+
+  <p><b>Jadi:</b> f⁻¹(x) = (x − 4)/2</p>
+
+  <button onclick="startGame()">START CHALLENGE</button>
+</div>
+
+<!-- GAME -->
+<div id="game" class="panel hidden">
+
+  <div class="stat">
+    <span>PLAYER: 01</span>
+    <span>XP: <span id="score">0</span></span>
+    <span>STAGE: <span id="stage">1</span>/10</span>
+  </div>
+
+  <div class="progress">
+    <div class="bar" id="bar"></div>
+  </div>
+
+  <div id="quiz">
+    <h3 style="color:#39ff14">MISSION</h3>
+    <div class="question" id="question"></div>
+    <div id="options"></div>
+    <div id="feedback" class="hidden feedback"></div>
+    <div style="text-align:center">
+      <button id="next" class="hidden" onclick="nextQuestion()">
+        NEXT LEVEL >>
+      </button>
+    </div>
+  </div>
+
+  <div id="ending" class="hidden" style="text-align:center">
+    <div class="title" id="endTitle">VICTORY!</div>
+    <h2 style="color:#facc15">FINAL XP: <span id="finalScore"></span></h2>
+    <p id="endMessage"></p>
+    <div class="pixel">★ GAME CLEAR ★</div>
+    <button onclick="startGame()">REPLAY</button>
+    <button onclick="openPage('home')">MAIN MENU</button>
+  </div>
+</div>
+
+<footer>
+  FUNCTION QUEST • RETRO ARCADE • 8 BIT
+</footer>
+
+</div>
+
+<script>
+const data = [
+ {
+  q:"f(x) = 2x + 3 dan g(x) = x − 1. Nilai (f ∘ g)(x) adalah...",
+  options:["2x + 1","2x + 3","x + 2","2x − 1"],
+  answer:0,
+  exp:"f(g(x)) = 2(x − 1) + 3 = 2x + 1."
+ },
+ {
+  q:"f(x) = 3x dan g(x) = x + 2. Nilai (f ∘ g)(2) adalah...",
+  options:["6","8","12","10"],
+  answer:2,
+  exp:"g(2) = 4. f(4) = 3 × 4 = 12."
+ },
+ {
+  q:"Fungsi f(x) = x + 5. Fungsi inversnya adalah...",
+  options:["x − 5","x + 5","5 − x","5x"],
+  answer:0,
+  exp:"Tukar x dan y. Hasilnya f⁻¹(x) = x − 5."
+ },
+ {
+  q:"Fungsi f(x) = 2x − 6. Fungsi inversnya adalah...",
+  options:["2x + 6","(x + 6)/2","x/2 − 6","2x − 3"],
+  answer:1,
+  exp:"x = 2y − 6. Maka y = (x + 6)/2."
+ },
+ {
+  q:"f(x) = x² dan g(x) = x + 1. Nilai (f ∘ g)(2) adalah...",
+  options:["4","6","9","5"],
+  answer:2,
+  exp:"g(2) = 3, lalu f(3) = 3² = 9."
+ },
+ {
+  q:"f(x) = 4x + 8. Nilai f⁻¹(20) adalah...",
+  options:["2","3","4","5"],
+  answer:1,
+  exp:"f⁻¹(x) = (x − 8)/4. Jadi f⁻¹(20) = 3."
+ },
+ {
+  q:"f(x) = x + 2 dan g(x) = 2x. Nilai (g ∘ f)(3) adalah...",
+  options:["6","8","10","12"],
+  answer:2,
+  exp:"f(3) = 5, lalu g(5) = 10."
+ },
+ {
+  q:"f(x) = 5x − 10. Fungsi inversnya adalah...",
+  options:["(x + 10)/5","5x + 10","x/5 − 10","5 − x"],
+  answer:0,
+  exp:"x = 5y − 10. Maka y = (x + 10)/5."
+ },
+ {
+  q:"f(x) = x + 3 dan g(x) = x². Nilai (g ∘ f)(2) adalah...",
+  options:["5","9","25","16"],
+  answer:2,
+  exp:"f(2) = 5. g(5) = 25."
+ },
+ {
+  q:"f(x) = 3x + 9. Nilai f⁻¹(18) adalah...",
+  options:["3","6","9","2"],
+  answer:0,
+  exp:"f⁻¹(x) = (x − 9)/3. Jadi f⁻¹(18) = 3."
+ }
+];
+
+let index = 0;
+let xp = 0;
+let locked = false;
+
+function openPage(page) {
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("materi").classList.add("hidden");
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById(page).classList.remove("hidden");
+}
+
+function startGame() {
+ index = 0;
+ xp = 0;
+ document.getElementById("score").textContent = xp;
+ document.getElementById("quiz").classList.remove("hidden");
+ document.getElementById("ending").classList.add("hidden");
+ openPage("game");
+ load();
+}
+
+function load() {
+ locked = false;
+ let q = data[index];
+
+ document.getElementById("stage").textContent = index + 1;
+ document.getElementById("bar").style.width =
+  (index / data.length * 100) + "%";
+ document.getElementById("question").textContent = q.q;
+ document.getElementById("feedback").className = "hidden";
+ document.getElementById("next").classList.add("hidden");
+
+ let options = document.getElementById("options");
+ options.innerHTML = "";
+
+ q.options.forEach((o,i) => {
+  let b = document.createElement("button");
+  b.className = "option";
+  b.textContent = ["A","B","C","D"][i] + " > " + o;
+  b.onclick = () => answer(i,b);
+  options.appendChild(b);
+ });
+}
+
+function answer(i,btn) {
+ if (locked) return;
+ locked = true;
+
+ let q = data[index];
+ let buttons = document.querySelectorAll(".option");
+ buttons.forEach(b => b.disabled = true);
+
+ let f = document.getElementById("feedback");
+ f.classList.remove("hidden");
+
+ if (i === q.answer) {
+  xp += 10;
+  btn.classList.add("correct");
+  f.innerHTML = ">> CORRECT! +10 XP<br>" + q.exp;
+  f.style.color = "#39ff14";
+ } else {
+  btn.classList.add("wrong");
+  buttons[q.answer].classList.add("correct");
+  f.innerHTML = ">> WRONG ANSWER<br>" + q.exp;
+  f.style.color = "#ff6b6b";
+ }
+
+ document.getElementById("score").textContent = xp;
+ document.getElementById("next").classList.remove("hidden");
+}
+
+function nextQuestion() {
+ index++;
+ if (index >= data.length) {
+  finish();
+ } else {
+  load();
+ }
+}
+
+function finish() {
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("ending").classList.remove("hidden");
+ document.getElementById("bar").style.width = "100%";
+ document.getElementById("finalScore").textContent = xp + "/100";
+
+ let title = document.getElementById("endTitle");
+ let msg = document.getElementById("endMessage");
+
+ if (xp === 100) {
+  title.textContent = "PERFECT!";
+  msg.textContent = "Amazing! Kamu berhasil menguasai semua misi!";
+ } else if (xp >= 70) {
+  title.textContent = "VICTORY!";
+  msg.textContent = "Kerja bagus! Kamu berhasil menyelesaikan quest.";
+ } else if (xp >= 50) {
+  title.textContent = "LEVEL CLEAR!";
+  msg.textContent = "Lumayan! Terus berlatih untuk meningkatkan XP.";
+ } else {
+  title.textContent = "TRY AGAIN!";
+  msg.textContent = "Pelajari materi dan coba kembali!";
+ }
+}
+</script>
+</body>
+</html>
+
